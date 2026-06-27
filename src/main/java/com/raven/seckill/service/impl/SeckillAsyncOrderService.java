@@ -10,6 +10,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * 异步下单服务。
+ * 这是整个秒杀链路里最关键的一层，负责把 Redis 里的“预扣成功”
+ * 转成数据库里的“最终扣减成功 + 订单创建成功”。
+ */
 @Service
 public class SeckillAsyncOrderService {
 
@@ -30,6 +35,17 @@ public class SeckillAsyncOrderService {
         this.redisStockGateway = redisStockGateway;
     }
 
+    /**
+     * 消费 MQ 消息后执行最终下单。
+     * 处理顺序是：
+     * 1. 幂等判断，防止重复消费
+     * 2. DB 条件扣减库存
+     * 3. 创建订单
+     * 4. 写 Outbox 事件
+     * 5. 回写 Redis 秒杀结果
+     *
+     * 只要 DB 扣减或订单创建失败，就回滚 Redis 预扣。
+     */
     @Transactional
     public void createOrder(SeckillOrderMessage message) {
         if (orderRepository.existsByRequestId(message.requestId())) {

@@ -38,7 +38,3 @@ management:
 logging:
   level:
     com.raven.seckill: info
-
-seckill:
-  repository:
-    mode: memory

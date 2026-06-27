@@ -4,12 +4,10 @@ import com.raven.seckill.repository.SeckillOrderRepository;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 @Repository
-@ConditionalOnProperty(name = "seckill.repository.mode", havingValue = "jdbc")
 public class JdbcSeckillOrderRepository implements SeckillOrderRepository {
 
     private final JdbcTemplate jdbcTemplate;

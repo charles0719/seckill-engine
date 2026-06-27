@@ -4,13 +4,11 @@ import com.raven.seckill.repository.ActivitySnapshot;
 import com.raven.seckill.repository.SeckillActivityRepository;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 @Repository
-@ConditionalOnProperty(name = "seckill.repository.mode", havingValue = "jdbc")
 public class JdbcSeckillActivityRepository implements SeckillActivityRepository {
 
     private static final RowMapper<ActivitySnapshot> SNAPSHOT_ROW_MAPPER = new RowMapper<>() {

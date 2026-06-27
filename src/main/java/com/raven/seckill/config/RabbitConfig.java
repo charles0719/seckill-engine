@@ -13,6 +13,8 @@ public class RabbitConfig {
     public static final String EXCHANGE = "seckill.exchange";
     public static final String ROUTING_KEY = "seckill.order.create";
     public static final String QUEUE = "seckill.order.queue";
+    public static final String ORDER_CREATED_ROUTING_KEY = "seckill.order.created";
+    public static final String ORDER_CREATED_QUEUE = "seckill.order.created.queue";
     public static final String DEAD_LETTER_QUEUE = "seckill.order.dlq";
     public static final String DEAD_LETTER_ROUTING_KEY = "seckill.order.dead";
 
@@ -27,6 +29,11 @@ public class RabbitConfig {
     }
 
     @Bean
+    public Queue orderCreatedQueue() {
+        return new Queue(ORDER_CREATED_QUEUE, true);
+    }
+
+    @Bean
     public Queue deadLetterQueue() {
         return new Queue(DEAD_LETTER_QUEUE, true);
     }
@@ -34,6 +41,11 @@ public class RabbitConfig {
     @Bean
     public Binding seckillBinding() {
         return BindingBuilder.bind(seckillQueue()).to(seckillExchange()).with(ROUTING_KEY);
+    }
+
+    @Bean
+    public Binding orderCreatedBinding() {
+        return BindingBuilder.bind(orderCreatedQueue()).to(seckillExchange()).with(ORDER_CREATED_ROUTING_KEY);
     }
 
     @Bean
